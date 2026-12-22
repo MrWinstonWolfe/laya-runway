@@ -6,7 +6,9 @@
   var SCENES = [opt('theatre', 'Theatre', '🎭'), opt('beach', 'Beach', '🏖️'), opt('snow', 'Snow', '🏔️'),
     opt('space', 'Space', '🌌'), opt('castle', 'Castle', '🏰'), opt('sea', 'Under sea', '🐠'),
     opt('forest', 'Forest', '🌳'), opt('city', 'City', '🌃'), opt('candy', 'Candy land', '🍭'),
-    opt('sky', 'Rainbow', '🌈'), opt('spooky', 'Spooky', '🎃'), opt('desert', 'Wild West', '🌵')];
+    opt('sky', 'Rainbow', '🌈'), opt('spooky', 'Spooky', '🎃'), opt('desert', 'Wild West', '🌵'),
+    opt('lanterns', 'Lanterns', '🏮'), opt('blossom', 'Blossom', '🌸'), opt('carnival', 'Carnival', '🎡'), opt('savanna', 'Savanna', '🦁'),
+    opt('camp', 'Campsite', '⛺'), opt('studio', 'Art room', '🎨')];
   var FLOORS = [opt('pink', 'Pink', '🌸'), opt('red', 'Red carpet', '🌹'), opt('rainbow', 'Rainbow', '🌈'),
     opt('disco', 'Disco tiles', '🕺'), opt('ice', 'Ice', '💎'), opt('wood', 'Wood', '🌲'), opt('gold', 'Gold', '🏆'),
     opt('galaxy', 'Starry', '🌌')];
@@ -28,7 +30,11 @@
     superhero: ['city', 'gold', 'fireworks', 'rock'], spooky: ['spooky', 'wood', 'twinkle', 'spooky'],
     disco: ['theatre', 'disco', 'disco', 'disco'], candy: ['candy', 'rainbow', 'hearts', 'pop'],
     pirate: ['beach', 'wood', 'spots', 'spooky'], cowboy: ['desert', 'wood', 'spots', 'island'],
-    ballet: ['theatre', 'pink', 'spots', 'royal']
+    ballet: ['theatre', 'pink', 'spots', 'royal'], world: ['carnival', 'rainbow', 'confetti', 'samba'],
+    lunar: ['lanterns', 'red', 'fireworks', 'march'], diwali: ['lanterns', 'gold', 'twinkle', 'fairytale'],
+    carnival: ['carnival', 'rainbow', 'confetti', 'samba'], blossom: ['blossom', 'wood', 'hearts', 'lullaby'],
+    wedding: ['blossom', 'red', 'hearts', 'royal'], safari: ['savanna', 'wood', 'spots', 'march'],
+    camping: ['camp', 'wood', 'twinkle', 'chill'], art: ['studio', 'rainbow', 'bubbles', 'jazz']
   };
 
   function has(list, id) { return list.some(function (x) { return x.id === id; }); }
@@ -123,6 +129,47 @@
       var bat = function (x, y) { return path('M' + x + ' ' + y + ' q-20 -22 -44 -6 q14 0 16 14 q12 -8 20 4 l8 -6 l8 6 q8 -12 20 -4 q2 -14 16 -14 q-24 -16 -44 6 Z', '#1a1030'); };
       return sky('#2b1650', '#8a4a8f', 'spooky') + circle(700, 110, 62, '#fdf6c8') + bat(180, 110) + bat(320, 70) + bat(600, 190) +
         line('M100 420 V220 M100 300 L40 240 M100 270 L165 215 M820 420 V250 M820 320 L880 270 M820 290 L760 240', '#1a1030', 16) + ground('#3b2a55') + pumpkin(190, 420) + pumpkin(720, 440) + pumpkin(90, 455);
+    },
+    lanterns: function () {
+      var s = sky('#3a0f2e', '#a8324a', 'lanterns') + scatter(50, 900, 220, function (x, y) { return circle(x, y, 1.5, '#ffe9a8'); });
+      [[90, 120], [210, 80], [330, 140], [570, 130], [690, 75], [810, 125]].forEach(function (p) {
+        s += line('M' + p[0] + ' 0 V' + p[1], '#d9a520', 3) + '<ellipse cx="' + p[0] + '" cy="' + (p[1] + 32) + '" rx="34" ry="30" fill="#e8323f"/>' +
+          line('M' + p[0] + ' ' + (p[1] + 3) + ' v58 M' + (p[0] - 18) + ' ' + (p[1] + 8) + ' q-10 24 0 48 M' + (p[0] + 18) + ' ' + (p[1] + 8) + ' q10 24 0 48', '#ffd23f', 2.5) +
+          rect(p[0] - 14, p[1], 28, 7, '#ffd23f') + rect(p[0] - 14, p[1] + 59, 28, 7, '#ffd23f') + line('M' + p[0] + ' ' + (p[1] + 66) + ' v26', '#ffd23f', 6);
+      });
+      return s + ground('#6b1f33');
+    },
+    blossom: function () {
+      var bloom = function (x, y, r) { var s = ''; for (var i = 0; i < 5; i++) { var a = Math.PI * 2 / 5 * i; s += circle(Math.round(x + r * Math.cos(a)), Math.round(y + r * Math.sin(a)), r * 0.8, '#ffb7d5'); } return s + circle(x, y, r * 0.6, '#ff6fa8'); };
+      var bough = function (x, d) { return line('M' + x + ' 420 Q' + (x + d * 30) + ' 260 ' + x + ' 170 Q' + (x + d * 60) + ' 110 ' + (x + d * 180) + ' 90 M' + (x + d * 8) + ' 230 Q' + (x + d * 70) + ' 200 ' + (x + d * 130) + ' 190', '#6e4430', 18); };
+      var s = sky('#bfe6ff', '#fff0f6', 'blossom') + bough(70, 1) + bough(830, -1);
+      [[70, 160], [120, 120], [190, 90], [250, 95], [200, 185], [140, 220], [60, 230], [830, 160], [780, 120], [710, 90], [650, 95], [700, 185], [760, 220], [840, 230]].forEach(function (p) { s += bloom(p[0], p[1], 20); });
+      return s + ground('#a5d98a') + scatter(24, 900, 90, function (x, y) { return circle(x, y + 400, 4, '#ffb7d5'); });
+    },
+    carnival: function () {
+      var s = sky('#6ec6ff', '#ffe0f0', 'carnival') + '<circle cx="450" cy="230" r="170" fill="none" stroke="#7a2ea8" stroke-width="10"/>';
+      var cols = ['#ff5fa2', '#ffd23f', '#52c46b', '#3d8bfd', '#ff9138', '#8b5cf6'];
+      for (var i = 0; i < 12; i++) { var a = Math.PI / 6 * i; var x = Math.round(450 + 170 * Math.cos(a)), y = Math.round(230 + 170 * Math.sin(a)); s += line('M450 230 L' + x + ' ' + y, '#7a2ea8', 4) + circle(x, y, 20, cols[i % 6]); }
+      for (var f = 0; f < 22; f++) s += path('M' + (f * 42) + ' 20 h38 l-19 42 Z', cols[f % 6]);
+      return s + line('M0 20 H900', '#555', 3) + ground('#ffb86b');
+    },
+    savanna: function () {
+      var acacia = function (x, y) { return line('M' + x + ' 420 L' + (x + 8) + ' ' + y + ' M' + (x + 6) + ' ' + (y + 60) + ' l-40 -50 M' + (x + 7) + ' ' + (y + 40) + ' l44 -34', '#5a3a22', 12) + '<ellipse cx="' + (x + 8) + '" cy="' + (y - 4) + '" rx="100" ry="30" fill="#4f7d32"/>'; };
+      return sky('#ff9f4f', '#ffe7a8', 'savanna') + circle(450, 260, 100, '#ffd35c') + acacia(130, 190) + acacia(750, 220) + ground('#d8a84e') +
+        line('M60 440 l8 -26 l6 26 M230 420 l8 -22 l6 22 M660 450 l8 -28 l6 28 M830 425 l8 -22 l6 22', '#8f6a24', 4);
+    },
+    camp: function () {
+      var tent = function (x, c) { return path('M' + x + ' 420 L' + (x + 90) + ' 270 L' + (x + 180) + ' 420 Z', c) + path('M' + (x + 62) + ' 420 L' + (x + 90) + ' 320 L' + (x + 118) + ' 420 Z', '#33213f'); };
+      return sky('#122a4f', '#4a6fa5', 'camp') + scatter(60, 900, 220, function (x, y, i) { return circle(x, y, 1 + i % 2, '#fff'); }) + circle(770, 80, 34, '#fdf6c8') +
+        tree(40, 270, '#1f5c3a') + tree(860, 280, '#1f5c3a') + ground('#35603a') + tent(80, '#ff9138') + tent(640, '#3d8bfd') +
+        line('M270 455 l60 -18 M270 437 l60 18', '#6e4430', 10) + path('M300 450 C270 420 300 405 296 380 C326 400 336 425 300 450 Z', '#ff7a2a') + path('M300 446 C286 430 302 420 300 405 C316 420 318 434 300 446 Z', '#ffd23f');
+    },
+    studio: function () {
+      var s = sky('#fff4dc', '#ffe3c2', 'studio');
+      [[80, 90, '#e8323f'], [240, 60, '#3d8bfd'], [560, 70, '#52c46b'], [720, 100, '#8b5cf6']].forEach(function (p) {
+        s += rect(p[0], p[1], 110, 130, '#ffffff', 'stroke="#8a5a3b" stroke-width="9"') + circle(p[0] + 45, p[1] + 55, 28, p[2]) + circle(p[0] + 72, p[1] + 90, 18, '#ffd23f');
+      });
+      return s + rect(0, 370, 900, 130, '#c98f5a') + scatter(34, 900, 110, function (x, y, i) { return circle(x, y + 385, 4 + i % 8, ['#e8323f', '#3d8bfd', '#ffd23f', '#52c46b', '#ff5fa2'][i % 5]); });
     },
     desert: function () {
       var cactus = function (x) { return line('M' + x + ' 420 V250 M' + x + ' 340 h-45 v-55 M' + x + ' 310 h45 v-50', '#3f9b57', 28); };

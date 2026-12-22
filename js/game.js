@@ -216,7 +216,7 @@
       }
       var cur = o[slot];
       if (cur) {
-        colours.appendChild(swatches(slot === 'hair' ? D.HAIR_COLORS : D.COLORS, cur.color, function (c) { cur.color = c; }));
+        colours.appendChild(swatches(slot === 'hair' && !L.item(cur.id).cloth ? D.HAIR_COLORS : D.COLORS, cur.color, function (c) { cur.color = c; }));
       } else {
         colours.appendChild(el('span', 'label', 'Tap something to wear it. Tap again to take it off.'));
       }

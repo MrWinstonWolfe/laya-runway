@@ -14,6 +14,7 @@
     { id: 'top', name: 'Tops', icon: '👚' },
     { id: 'bottom', name: 'Bottoms', icon: '👖' },
     { id: 'dress', name: 'Dresses', icon: '👗' },
+    { id: 'world', name: 'World', icon: '🌍' },
     { id: 'shoes', name: 'Shoes', icon: '👟' },
     { id: 'jewel', name: 'Jewels', icon: '💍' },
     { id: 'acc', name: 'Extras', icon: '👑' },
@@ -23,7 +24,8 @@
   var ITEMS = [];
   // slot is where it is worn; unlock is the total stars needed.
   function add(cat, slot, id, name, color, tags, unlock) {
-    ITEMS.push({ id: id, cat: cat, slot: slot, name: name, color: color, tags: tags.split(' '), unlock: unlock || 0 });
+    // Head coverings take clothing colours, not hair colours.
+    ITEMS.push({ id: id, cat: cat, slot: slot, name: name, color: color, tags: tags.split(' '), unlock: unlock || 0, cloth: id === 'hair-hijab' || id === 'hair-wrap' });
   }
 
   add('hair', 'hair', 'hair-long', 'Long', '#5b3a24', 'fancy flower');
@@ -248,6 +250,67 @@
   add('jewel', 'wrist', 'wrist-cuffs', 'Hero cuffs', '#b9c1cf', 'hero space');
   add('jewel', 'wrist', 'wrist-flowers', 'Flower bracelets', '#ff9ecb', 'flower fairy');
 
+  add('world', 'dress', 'world-kimono', 'Kimono · Japan', '#e8323f', 'world blossom fancy');
+  add('world', 'dress', 'world-hanbok', 'Hanbok · Korea', '#ff5fa2', 'world lunar fancy blossom');
+  add('world', 'dress', 'world-qipao', 'Qipao · China', '#e8323f', 'world lunar fancy');
+  add('world', 'dress', 'world-aodai', 'Áo dài · Vietnam', '#2fc4c9', 'world lunar blossom');
+  add('world', 'dress', 'world-sari', 'Sari · India', '#8b5cf6', 'world diwali wedding fancy');
+  add('world', 'dress', 'world-lehenga', 'Lehenga · India', '#ff5fa2', 'world diwali wedding sparkly');
+  add('world', 'dress', 'world-salwar', 'Salwar kameez · Pakistan', '#52c46b', 'world diwali');
+  add('world', 'dress', 'world-thai', 'Chut Thai · Thailand', '#ffd23f', 'world royal wedding');
+  add('world', 'dress', 'world-deel', 'Deel · Mongolia', '#3d8bfd', 'world warm camping');
+  add('world', 'dress', 'world-filipiniana', 'Filipiniana · Philippines', '#ffd23f', 'world wedding fancy');
+  add('world', 'dress', 'world-kente', 'Kente dress · Ghana', '#ffd23f', 'world carnival art');
+  add('world', 'dress', 'world-ankara', 'Ankara dress · Nigeria', '#ff9138', 'world carnival art wedding');
+  add('world', 'dress', 'world-shuka', 'Shuka · Kenya', '#e8323f', 'world safari');
+  add('world', 'dress', 'world-kaftan', 'Kaftan · Morocco', '#2fc4c9', 'world wedding diwali');
+  add('world', 'dress', 'world-flamenco', 'Flamenco · Spain', '#e8323f', 'world carnival dance');
+  add('world', 'dress', 'world-dirndl', 'Dirndl · Germany', '#52c46b', 'world camping');
+  add('world', 'dress', 'world-kilt', 'Kilt · Scotland', '#3d8bfd', 'world camping');
+  add('world', 'dress', 'world-irish', 'Dance dress · Ireland', '#52c46b', 'world dance');
+  add('world', 'dress', 'world-welsh', 'Welsh dress · Wales', '#e8323f', 'world');
+  add('world', 'dress', 'world-vyshyvanka', 'Vyshyvanka · Ukraine', '#e8323f', 'world blossom art');
+  add('world', 'dress', 'world-dutch', 'Folk dress · Netherlands', '#3d8bfd', 'world');
+  add('world', 'dress', 'world-folklorico', 'Folklórico · Mexico', '#ff5fa2', 'world carnival dance art');
+  add('world', 'dress', 'world-pollera', 'Pollera · Peru', '#ff9138', 'world carnival camping');
+  add('world', 'dress', 'world-muumuu', 'Muumuu · Hawaii', '#3d8bfd', 'world beach blossom');
+  add('world', 'dress', 'world-quadrille', 'Quadrille dress · Jamaica', '#e8323f', 'world carnival dance');
+  add('world', 'dress', 'world-samba', 'Samba costume · Brazil', '#ff5fa2', 'world carnival sparkly');
+  add('hair', 'hair', 'hair-boxbraids', 'Box braids', '#2b2b35', 'cool art safari');
+  add('hair', 'hair', 'hair-cornrows', 'Cornrows', '#2b2b35', 'sporty safari carnival');
+  add('hair', 'hair', 'hair-locs', 'Locs', '#5b3a24', 'cool art camping');
+  add('hair', 'hair', 'hair-bantu', 'Bantu knots', '#2b2b35', 'art carnival');
+  add('hair', 'hair', 'hair-puffs', 'Natural puffs', '#2b2b35', 'fun safari');
+  add('hair', 'hair', 'hair-french', 'French plait', '#a5642f', 'sporty camping');
+  add('hair', 'hair', 'hair-ribbons', 'Ribbon plaits', '#5b3a24', 'lunar art');
+  add('hair', 'hair', 'hair-hijab', 'Hijab', '#8b5cf6', 'world wedding cozy');
+  add('hair', 'hair', 'hair-wrap', 'Head wrap', '#ff9138', 'world carnival wedding');
+  add('hair', 'hair', 'hair-highpony', 'Long ponytail', '#f2cc6b', 'sporty dance');
+  add('hair', 'hair', 'hair-flowerbun', 'Flower bun', '#2b2b35', 'blossom wedding diwali lunar');
+  add('hair', 'hair', 'hair-waves', 'Vintage waves', '#d9472f', 'wedding fancy');
+  add('hair', 'hair', 'hair-fishtail', 'Fishtail plait', '#f2cc6b', 'camping beach');
+  add('hair', 'hair', 'hair-crownbraid', 'Crown braid', '#a5642f', 'royal wedding blossom');
+  add('hair', 'hair', 'hair-messybun', 'Messy bun', '#5b3a24', 'art cozy');
+  add('acc', 'head', 'head-kanzashi', 'Kanzashi · Japan', '#ff5fa2', 'blossom world');
+  add('acc', 'head', 'head-gele', 'Gele · Nigeria', '#8b5cf6', 'world wedding carnival');
+  add('acc', 'head', 'head-tikka', 'Tikka · India', '#ffd23f', 'diwali wedding world');
+  add('acc', 'head', 'head-comb', 'Flower comb · Spain', '#e8323f', 'carnival world dance');
+  add('acc', 'head', 'head-welsh', 'Welsh hat', '#2b2b35', 'world');
+  add('acc', 'head', 'head-bonnet', 'Bonnet · Netherlands', '#ffffff', 'world');
+  add('acc', 'head', 'head-blossom', 'Blossom sprig', '#ff9ecb', 'blossom wedding');
+  add('acc', 'head', 'head-feathers', 'Carnival feathers', '#2fc4c9', 'carnival');
+  add('acc', 'head', 'head-safari', 'Explorer hat', '#8a5a3b', 'safari camping');
+  add('acc', 'face', 'face-bindi', 'Bindi · India', '#e8323f', 'diwali world');
+  add('acc', 'hand', 'hand-fan', 'Folding fan', '#e8323f', 'lunar world blossom');
+  add('acc', 'hand', 'hand-lantern', 'Paper lantern', '#e8323f', 'lunar camping');
+  add('acc', 'hand', 'hand-diya', 'Diya lamp', '#ff9138', 'diwali');
+  add('acc', 'hand', 'hand-brush', 'Paint brush', '#3d8bfd', 'art');
+  add('acc', 'hand', 'hand-binoculars', 'Binoculars', '#2b2b35', 'safari camping');
+  add('shoes', 'shoes', 'shoe-geta', 'Geta · Japan', '#e8323f', 'blossom world');
+  add('shoes', 'shoes', 'shoe-jutti', 'Jutti · India', '#ffd23f', 'diwali world wedding');
+  add('shoes', 'shoes', 'shoe-clogs', 'Clogs · Netherlands', '#ffd23f', 'world art');
+  add('shoes', 'shoes', 'shoe-hiking', 'Hiking boots', '#8a5a3b', 'safari camping');
+
   function theme(id, name, icon, tags, colors, hint) {
     return { id: id, name: name, icon: icon, tags: tags.split(' '), colors: colors, hint: hint };
   }
@@ -270,7 +333,16 @@
     theme('candy', 'Candy Land', '🍭', 'candy', ['#ff5fa2', '#2fc4c9', '#ffd23f', '#ffffff', '#8b5cf6'], 'Sweet colours'),
     theme('pirate', 'Pirate Adventure', '⚓', 'pirate', ['#2b2b35', '#e8323f', '#ffffff', '#8a5a3b', '#ffd23f'], 'Ship-shape colours'),
     theme('cowboy', 'Wild West', '🤠', 'cowboy', ['#8a5a3b', '#e8323f', '#3d8bfd', '#ffd23f', '#ffffff'], 'Yee-haw colours'),
-    theme('ballet', 'Ballet Show', '🎀', 'dance', ['#ff5fa2', '#ffffff', '#8b5cf6', '#2b2b35', '#2fc4c9'], 'Graceful and soft')
+    theme('ballet', 'Ballet Show', '🎀', 'dance', ['#ff5fa2', '#ffffff', '#8b5cf6', '#2b2b35', '#2fc4c9'], 'Graceful and soft'),
+    theme('world', 'World Festival', '🌍', 'world', ['#e8323f', '#ffd23f', '#3d8bfd', '#52c46b', '#ff5fa2'], 'Bright festival colours'),
+    theme('lunar', 'Lunar New Year', '🏮', 'lunar', ['#e8323f', '#ffd23f', '#ff5fa2', '#ff9138', '#2fc4c9'], 'Lucky red and gold'),
+    theme('diwali', 'Diwali Lights', '✨', 'diwali', ['#ff9138', '#ffd23f', '#ff5fa2', '#8b5cf6', '#e8323f'], 'Warm, glowing colours'),
+    theme('carnival', 'Carnival', '🎊', 'carnival', ['#ff5fa2', '#ffd23f', '#2fc4c9', '#ff9138', '#8b5cf6'], 'The brighter the better'),
+    theme('blossom', 'Cherry Blossom Day', '🌸', 'blossom', ['#ff5fa2', '#ffffff', '#2fc4c9', '#8b5cf6', '#e8323f'], 'Soft spring colours'),
+    theme('wedding', 'Wedding Guest', '💐', 'wedding', ['#8b5cf6', '#ffd23f', '#ff5fa2', '#2fc4c9', '#3d8bfd'], 'Elegant colours'),
+    theme('safari', 'Safari', '🦒', 'safari', ['#8a5a3b', '#52c46b', '#ffd23f', '#ff9138', '#ffffff'], 'Earthy colours'),
+    theme('camping', 'Camping Trip', '⛺', 'camping', ['#52c46b', '#8a5a3b', '#3d8bfd', '#e8323f', '#ff9138'], 'Ready for outdoors'),
+    theme('art', 'Art Day', '🎨', 'art', ['#e8323f', '#3d8bfd', '#ffd23f', '#52c46b', '#ff9138'], 'Splash on some colour')
   ];
 
   var api = { SKINS: SKINS, EYES: EYES, COLORS: COLORS, HAIR_COLORS: HAIR_COLORS, CATS: CATS, ITEMS: ITEMS, THEMES: THEMES };
