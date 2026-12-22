@@ -1,7 +1,7 @@
 // Screens and flow.
 (function () {
   'use strict';
-  var D = window.RS_DATA, L = window.RS_LOGIC, A = window.RS_ART, S = window.RS_AUDIO;
+  var D = window.RS_DATA, L = window.RS_LOGIC, A = window.RS_ART, S = window.RS_AUDIO, SC = window.RS_SCENE;
 
   var app = document.getElementById('app');
   var store = null;
@@ -130,6 +130,7 @@
       theme: choices[Math.floor(Math.random() * choices.length)],
       players: names.map(function (n) { return { name: n, outfit: L.newOutfit(), pose: 'stand', score: 0 }; })
     };
+    round.players.forEach(function (p) { p.stage = SC.stageFor(round.theme.id); });
     themeCard();
   }
 
@@ -248,36 +249,99 @@
   }
 
   // ---------- runway ----------
+  // Light effects are little animated elements; positions are spread the same way each time.
+  var FX = {
+    spots: [2, ''], disco: [7, ''], twinkle: [36, ''], confetti: [44, ''], fireworks: [6, ''],
+    hearts: [16, '💖'], bubbles: [18, ''], snow: [40, '❄']
+  };
+  function lights(id) {
+    var layer = el('div', 'fx fx-' + id);
+    var colours = ['#ff5fa2', '#ffd23f', '#52c46b', '#3d8bfd', '#8b5cf6', '#2fc4c9'];
+    for (var i = 0; i < FX[id][0]; i++) {
+      var bit = el('i', '', FX[id][1]);
+      bit.style.left = (i * 37 + 7) % 97 + '%';
+      bit.style.top = (i * 53 + 11) % 71 + '%';
+      bit.style.animationDelay = -((i * 0.43) % 4) + 's';
+      bit.style.color = colours[i % colours.length];
+      layer.appendChild(bit);
+    }
+    return layer;
+  }
+  function backdrop(stageChoice) { return art('backdrop', SC.renderBackdrop(stageChoice.scene)); }
+
+  // A still picture of a look in front of its backdrop.
+  function photo(outfit, pose, stageChoice) {
+    var n = el('div', 'picture');
+    add(n, backdrop(SC.cleanStage(stageChoice)), art('doll', A.renderDoll(outfit, pose)));
+    return n;
+  }
+
   function walkway(p, pose) {
     var stage = el('div', 'catwalk');
     var model = art('model', A.renderDoll(p.outfit, pose));
-    add(stage, el('div', 'curtain left'), el('div', 'curtain right'), el('div', 'spot left'), el('div', 'spot right'),
-      el('div', 'floor'), model);
-    return { stage: stage, model: model };
+    function dress() {
+      var c = p.stage;
+      stage.innerHTML = '';
+      stage.appendChild(backdrop(c));
+      if (c.scene === 'theatre') add(stage, el('div', 'curtain left'), el('div', 'curtain right'));
+      // Beams shine from behind the model so they never hide the face.
+      var fx = lights(c.lights);
+      var behind = c.lights === 'spots' || c.lights === 'disco';
+      add(stage, el('div', 'floor floor-' + c.floor), behind ? fx : model, behind ? model : fx);
+    }
+    dress();
+    return { stage: stage, model: model, dress: dress };
   }
 
   function runway() {
     var s = screen('runway');
     var p = player();
     var w = walkway(p, p.pose);
-    var poses = el('div', 'row poses');
-    function setPose(id) {
-      p.pose = id;
-      w.model.innerHTML = A.renderDoll(p.outfit, id);
-      Array.prototype.forEach.call(poses.children, function (b) { b.classList.toggle('on', b.getAttribute('data-pose') === id); });
+    var tabs = el('div', 'row pickers');
+    var choices = el('div', 'choices');
+    var groups = [
+      { id: 'pose', name: '💃 Pose', list: A.POSES.concat([{ id: 'twirl', name: 'Twirl', icon: '🌀' }]) },
+      { id: 'scene', name: '🏞️ Scene', list: SC.SCENES },
+      { id: 'floor', name: '👠 Runway', list: SC.FLOORS },
+      { id: 'lights', name: '✨ Lights', list: SC.LIGHTS },
+      { id: 'music', name: '🎵 Music', list: SC.TRACKS }
+    ];
+    var open = 'pose';
+
+    function pick(group, id) {
+      if (group === 'pose' && id === 'twirl') {
+        w.model.classList.remove('walk', 'twirl');
+        void w.model.offsetWidth; // restart the animation
+        w.model.classList.add('twirl');
+        return;
+      }
+      if (group === 'pose') {
+        p.pose = id;
+        w.model.innerHTML = A.renderDoll(p.outfit, id);
+      } else {
+        p.stage[group] = id;
+        if (group === 'music') S.music(id);
+        else { w.model.classList.remove('walk', 'twirl'); w.dress(); }
+      }
+      showChoices();
     }
-    A.POSES.forEach(function (pose) {
-      var b = button('small' + (pose.id === p.pose ? ' on' : ''), pose.icon + ' ' + pose.name, function () { setPose(pose.id); });
-      b.setAttribute('data-pose', pose.id);
-      poses.appendChild(b);
-    });
-    poses.appendChild(button('small', '🌀 Twirl', function () {
-      w.model.classList.remove('walk', 'twirl');
-      void w.model.offsetWidth; // restart the animation
-      w.model.classList.add('twirl');
-    }));
+    function showChoices() {
+      var keep = choices.scrollLeft;
+      tabs.innerHTML = '';
+      choices.innerHTML = '';
+      groups.forEach(function (g) {
+        tabs.appendChild(button('pick' + (g.id === open ? ' on' : ''), g.name, function () { open = g.id; showChoices(); choices.scrollLeft = 0; }));
+        if (g.id !== open) return;
+        var current = g.id === 'pose' ? p.pose : p.stage[g.id];
+        g.list.forEach(function (o) {
+          choices.appendChild(button('small' + (o.id === current ? ' on' : ''), o.icon + ' ' + o.name, function () { pick(g.id, o.id); }));
+        });
+      });
+      choices.scrollLeft = keep;
+    }
+    showChoices();
     var next = family() ? (round.turn + 1 < round.players.length ? 'Next player ▶' : 'Time to vote ▶') : 'See the judges ▶';
-    add(s, el('h2', '', (family() ? p.name + ' · ' : '') + round.theme.icon + ' ' + round.theme.name), w.stage, poses,
+    add(s, el('h2', '', (family() ? p.name + ' · ' : '') + round.theme.icon + ' ' + round.theme.name), w.stage, tabs, choices,
       add(el('div', 'row'), p.deadline && !L.secondsLeft(p.deadline, Date.now()) ? null : button('small', '◀ Change outfit', dressing), button('big', next, function () {
         if (!family()) return results();
         round.turn++;
@@ -286,7 +350,7 @@
         vote(0);
       })));
     w.model.classList.add('walk');
-    S.music();
+    S.music(p.stage.music);
   }
 
   // ---------- solo results ----------
@@ -318,14 +382,14 @@
       side.appendChild(box);
     }
     var keep = button('small', '📸 Save to album', function (b) {
-      L.addToAlbum(save, { theme: round.theme.id, stars: r.total, pose: p.pose, outfit: p.outfit });
+      L.addToAlbum(save, { theme: round.theme.id, stars: r.total, pose: p.pose, outfit: p.outfit, stage: p.stage });
       L.writeSave(store, save);
       b.textContent = '✔ Saved';
       b.disabled = true;
     });
     add(side, add(el('div', 'row'), keep, button('small', '🏠 Home', home), button('big', 'Next theme ▶', function () { start('solo', ['You']); })));
 
-    add(s, art('doll', A.renderDoll(p.outfit, p.pose)), add(el('div', 'column'), list, side));
+    add(s, photo(p.outfit, p.pose, p.stage), add(el('div', 'column'), list, side));
     S.stars();
   }
 
@@ -358,7 +422,7 @@
     add(s, el('h2', '', c.name + '\'s look · ' + round.theme.icon + ' ' + round.theme.name), w.stage, ask, row);
     prompt();
     w.model.classList.add('walk');
-    S.music();
+    S.music(c.stage.music);
   }
 
   function podium() {
@@ -369,7 +433,7 @@
     ranked.forEach(function (p) {
       var c = el('div', 'stand place' + p.place);
       var medal = p.place === 1 ? '🏆 Winner' : p.place === 2 ? '🥈 So stylish' : p.place === 3 ? '🥉 Super look' : '🌟 Fabulous';
-      add(c, art('doll', A.renderDoll(p.outfit, p.place === 1 ? 'tada' : 'stand')), el('strong', '', p.name),
+      add(c, photo(p.outfit, p.place === 1 ? 'tada' : 'stand', p.stage), el('strong', '', p.name),
         el('span', '', medal), el('span', '', p.score + ' stars'));
       row.appendChild(c);
     });
@@ -388,7 +452,7 @@
       var theme = L.theme(entry.theme);
       var card = el('div', 'photo');
       var picture;
-      try { picture = art('doll', A.renderDoll(entry.outfit, entry.pose)); }
+      try { picture = photo(entry.outfit, entry.pose, entry.stage); }
       catch (e) { return; } // skip a damaged entry
       var armed = false;
       add(card, picture, el('span', '', (theme ? theme.icon + ' ' + theme.name : 'Look') + ' · ' + entry.stars + '★'),

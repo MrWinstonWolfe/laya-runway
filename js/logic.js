@@ -4,7 +4,7 @@
   var D = typeof module !== 'undefined' ? require('./data.js') : root.RS_DATA;
 
   var KEY = 'runway-stars-v1';
-  var SLOTS = ['hair', 'top', 'bottom', 'dress', 'shoes', 'head', 'face', 'neck', 'hand', 'back'];
+  var SLOTS = ['hair', 'top', 'bottom', 'dress', 'shoes', 'head', 'face', 'neck', 'hand', 'back', 'pet'];
 
   function byId(list, id) {
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -55,7 +55,7 @@
 
     var has = {};
     on.forEach(function (w) { has[w.slot] = true; });
-    var parts = [has.dress || (has.top && has.bottom), has.shoes, has.head || has.face || has.neck || has.hand || has.back];
+    var parts = [has.dress || (has.top && has.bottom), has.shoes, has.head || has.face || has.neck || has.hand || has.back || has.pet];
     var complete = parts.filter(Boolean).length;
 
     var themeStars = stars(matching.length);
@@ -113,7 +113,7 @@
     var place = 0;
     return sorted.map(function (p, i) {
       if (i === 0 || p.score !== sorted[i - 1].score) place = i + 1;
-      return { name: p.name, score: p.score, outfit: p.outfit, place: place };
+      return { name: p.name, score: p.score, outfit: p.outfit, stage: p.stage, place: place };
     });
   }
 
