@@ -152,7 +152,7 @@
     var s = screen('dressing');
     var p = player(), o = p.outfit;
     var tab = 'dress';
-    var lastSlot = 'head';
+    var lastSlot = null;
     // One clock per player per round, so going back to change does not reset it.
     if (minutes && !p.deadline) p.deadline = Date.now() + minutes * 60000;
     var deadline = minutes ? p.deadline : 0;
@@ -207,7 +207,13 @@
         return;
       }
 
-      var slot = tab === 'acc' ? lastSlot : tab;
+      // Extras and jewels cover several places, so colour the last one tapped.
+      var slot = tab;
+      if (tab === 'acc' || tab === 'jewel') {
+        var here = D.ITEMS.filter(function (i) { return i.cat === tab && o[i.slot] && o[i.slot].id === i.id; });
+        var latest = here.filter(function (i) { return i.slot === lastSlot; })[0] || here[0];
+        slot = latest ? latest.slot : null;
+      }
       var cur = o[slot];
       if (cur) {
         colours.appendChild(swatches(slot === 'hair' ? D.HAIR_COLORS : D.COLORS, cur.color, function (c) { cur.color = c; }));
@@ -222,6 +228,7 @@
           if (locked) return;
           L.wear(o, i.id);
           lastSlot = i.slot;
+          if (o[i.slot]) { if (i.cat === 'pet') S.pet(i.id); else S.wear(i.cat); }
           refresh();
         });
         add(b, art('thumb', A.renderThumb(i.id, worn ? o[i.slot].color : i.color)),
@@ -384,6 +391,7 @@
     var keep = button('small', '📸 Save to album', function (b) {
       L.addToAlbum(save, { theme: round.theme.id, stars: r.total, pose: p.pose, outfit: p.outfit, stage: p.stage });
       L.writeSave(store, save);
+      S.camera();
       b.textContent = '✔ Saved';
       b.disabled = true;
     });
@@ -391,6 +399,7 @@
 
     add(s, photo(p.outfit, p.pose, p.stage), add(el('div', 'column'), list, side));
     S.stars();
+    S.cheer();
   }
 
   // ---------- family voting ----------
@@ -440,6 +449,7 @@
     add(s, el('h2', '', round.theme.icon + ' ' + round.theme.name + ' results'), row,
       add(el('div', 'row'), button('small', '🏠 Home', home), button('big', 'Another theme ▶', function () { start('family', names); })));
     S.stars();
+    S.cheer();
   }
 
   // ---------- album ----------

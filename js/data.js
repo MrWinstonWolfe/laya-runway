@@ -15,6 +15,7 @@
     { id: 'bottom', name: 'Bottoms', icon: '👖' },
     { id: 'dress', name: 'Dresses', icon: '👗' },
     { id: 'shoes', name: 'Shoes', icon: '👟' },
+    { id: 'jewel', name: 'Jewels', icon: '💍' },
     { id: 'acc', name: 'Extras', icon: '👑' },
     { id: 'pet', name: 'Pets', icon: '🐶' }
   ];
@@ -75,7 +76,7 @@
   add('acc', 'face', 'face-glasses', 'Shades', '#2b2b35', 'cool beach rock summer');
   add('acc', 'face', 'face-mask', 'Sleep mask', '#8b5cf6', 'sleep cozy');
   add('acc', 'neck', 'neck-scarf', 'Scarf', '#3d8bfd', 'warm rain cozy');
-  add('acc', 'neck', 'neck-pearls', 'Pearls', '#ffffff', 'fancy royal ocean');
+  add('jewel', 'neck', 'neck-pearls', 'Pearls', '#ffffff', 'fancy royal ocean');
   add('acc', 'hand', 'hand-balloon', 'Balloon', '#e8323f', 'party fun');
   add('acc', 'hand', 'hand-umbrella', 'Umbrella', '#ffd23f', 'rain');
   add('acc', 'hand', 'hand-cocoa', 'Cocoa', '#e8323f', 'warm cozy sleep');
@@ -131,7 +132,7 @@
   add('acc', 'head', 'head-pirate', 'Pirate hat', '#2b2b35', 'pirate');
   add('acc', 'face', 'face-hearts', 'Heart glasses', '#ff5fa2', 'disco candy summer');
   add('acc', 'face', 'face-hero', 'Hero mask', '#e8323f', 'hero');
-  add('acc', 'neck', 'neck-heart', 'Heart necklace', '#e8323f', 'party fancy dance');
+  add('jewel', 'neck', 'neck-heart', 'Heart necklace', '#e8323f', 'party fancy dance');
   add('acc', 'neck', 'neck-lei', 'Flower lei', '#ff5fa2', 'beach flower summer');
   add('acc', 'hand', 'hand-bag', 'Handbag', '#ff5fa2', 'fancy disco cool');
   add('acc', 'hand', 'hand-icecream', 'Ice cream', '#ff9ecb', 'summer candy beach');
@@ -153,6 +154,99 @@
   add('pet', 'pet', 'pet-fox', 'Fox', '#ff9138', 'flower cool', 20);
   add('pet', 'pet', 'pet-unicorn', 'Unicorn', '#ffffff', 'candy fairy royal sparkly', 50);
   add('pet', 'pet', 'pet-dragon', 'Baby dragon', '#8b5cf6', 'space hero royal', 70);
+
+  add('dress', 'dress', 'dress-dots', 'Polka dot dress', '#e8323f', 'party fun candy');
+  add('dress', 'dress', 'dress-hearts', 'Heart dress', '#ff5fa2', 'party candy dance');
+  add('dress', 'dress', 'dress-starry', 'Starry night dress', '#2b2b35', 'space sparkly disco');
+  add('dress', 'dress', 'dress-daisy', 'Daisy dress', '#52c46b', 'flower summer fairy');
+  add('dress', 'dress', 'dress-sailor', 'Sailor dress', '#3d8bfd', 'pirate ocean');
+  add('dress', 'dress', 'dress-tiered', 'Ruffle tiers', '#8b5cf6', 'party fancy dance');
+  add('dress', 'dress', 'dress-snowqueen', 'Snow queen gown', '#2fc4c9', 'warm royal sparkly', 45);
+  add('dress', 'dress', 'dress-redcarpet', 'Red carpet gown', '#e8323f', 'fancy royal sparkly', 25);
+  add('dress', 'dress', 'dress-tennis', 'Tennis dress', '#ffffff', 'sporty summer');
+  add('dress', 'dress', 'dress-nightie', 'Nightie', '#8b5cf6', 'sleep cozy');
+  add('dress', 'dress', 'dress-jumper', 'Jumper dress', '#ff9138', 'warm cozy rain');
+  add('dress', 'dress', 'dress-stripy', 'Stripy dress', '#2fc4c9', 'beach candy summer');
+  add('dress', 'dress', 'dress-butterfly', 'Butterfly gown', '#ff5fa2', 'fairy fancy flower', 35);
+  add('dress', 'dress', 'dress-popstar', 'Pop star dress', '#8b5cf6', 'rock disco sparkly');
+  add('dress', 'dress', 'dress-cherry', 'Cherry dress', '#ffffff', 'candy fun summer');
+  add('dress', 'dress', 'dress-golden', 'Golden gown', '#ffd23f', 'royal fancy sparkly', 95);
+  add('dress', 'dress', 'dress-cowprint', 'Cow print dress', '#ffffff', 'cowboy fun');
+  add('dress', 'dress', 'dress-prom', 'Prom dress', '#3d8bfd', 'fancy dance');
+  add('dress', 'dress', 'dress-pinafore', 'Pinafore', '#3d8bfd', 'flower cozy');
+  add('dress', 'dress', 'dress-mystic', 'Moon gown', '#2b2b35', 'spooky space', 20);
+  add('dress', 'dress', 'dress-jungle', 'Explorer dress', '#52c46b', 'cool pirate');
+  add('dress', 'dress', 'dress-unicorn', 'Unicorn dream dress', '#ff9ecb', 'candy fairy party', 55);
+  add('top', 'top', 'top-heart', 'Heart tee', '#ffffff', 'party candy dance');
+  add('top', 'top', 'top-flower', 'Flower blouse', '#ff9ecb', 'flower fairy summer');
+  add('top', 'top', 'top-dots', 'Spotty top', '#3d8bfd', 'fun party');
+  add('top', 'top', 'top-jersey', 'Team jersey', '#e8323f', 'sporty');
+  add('top', 'top', 'top-rainbow', 'Rainbow tee', '#ffffff', 'candy fun disco');
+  add('top', 'top', 'top-bolt', 'Lightning top', '#2b2b35', 'hero rock');
+  add('top', 'top', 'top-cat', 'Kitty sweater', '#ff9138', 'cozy spooky fun');
+  add('top', 'top', 'top-school', 'Smart shirt', '#ffffff', 'fancy cool');
+  add('top', 'top', 'top-tiedye', 'Tie-dye tee', '#8b5cf6', 'summer disco beach');
+  add('top', 'top', 'top-fluffy', 'Fluffy jumper', '#ff5fa2', 'warm cozy sleep');
+  add('top', 'top', 'top-corset', 'Ribbon top', '#8b5cf6', 'royal fancy dance');
+  add('top', 'top', 'top-glitter', 'Glitter top', '#2fc4c9', 'sparkly disco ocean', 30);
+  add('bottom', 'bottom', 'bot-pleated', 'Pleated skirt', '#e8323f', 'dance fancy');
+  add('bottom', 'bottom', 'bot-tiered', 'Ra-ra skirt', '#8b5cf6', 'party disco fun');
+  add('bottom', 'bottom', 'bot-hearts', 'Heart shorts', '#ff5fa2', 'candy summer');
+  add('bottom', 'bottom', 'bot-striped', 'Stripy trousers', '#e8323f', 'pirate candy');
+  add('bottom', 'bottom', 'bot-sparkle', 'Sparkle skirt', '#ffd23f', 'sparkly disco party');
+  add('bottom', 'bottom', 'bot-leather', 'Leather skirt', '#2b2b35', 'rock cool');
+  add('bottom', 'bottom', 'bot-tiedye', 'Tie-dye leggings', '#2fc4c9', 'beach sporty fun');
+  add('bottom', 'bottom', 'bot-trackies', 'Sporty shorts', '#3d8bfd', 'sporty');
+  add('shoes', 'shoes', 'shoe-hitop', 'Hi-tops', '#e8323f', 'sporty cool');
+  add('shoes', 'shoes', 'shoe-lightup', 'Light-up trainers', '#2b2b35', 'disco fun space');
+  add('shoes', 'shoes', 'shoe-maryjane', 'Mary Janes', '#2b2b35', 'fancy dance');
+  add('shoes', 'shoes', 'shoe-ankle', 'Ankle boots', '#2b2b35', 'rock cool rain');
+  add('shoes', 'shoes', 'shoe-knee', 'Long boots', '#e8323f', 'hero rock warm');
+  add('shoes', 'shoes', 'shoe-glitter', 'Glitter boots', '#8b5cf6', 'sparkly disco party');
+  add('shoes', 'shoes', 'shoe-flipflop', 'Flip-flops', '#2fc4c9', 'beach summer ocean');
+  add('shoes', 'shoes', 'shoe-football', 'Football boots', '#52c46b', 'sporty');
+  add('shoes', 'shoes', 'shoe-bunny', 'Bunny slippers', '#ffffff', 'sleep cozy');
+  add('shoes', 'shoes', 'shoe-daisy', 'Daisy sandals', '#ff9ecb', 'flower fairy summer');
+  add('shoes', 'shoes', 'shoe-wedge', 'Wedges', '#ff9138', 'summer beach');
+  add('shoes', 'shoes', 'shoe-loafer', 'Loafers', '#8a5a3b', 'cool fancy');
+  add('shoes', 'shoes', 'shoe-rainbow', 'Rainbow trainers', '#ffffff', 'candy fun sporty', 20);
+  add('shoes', 'shoes', 'shoe-crystal', 'Crystal slippers', '#bfeaff', 'royal sparkly fancy', 60);
+  add('shoes', 'shoes', 'shoe-snow', 'Snow boots', '#ff9ecb', 'warm cozy');
+  add('shoes', 'shoes', 'shoe-wing', 'Winged shoes', '#ffd23f', 'fairy hero', 45);
+  add('pet', 'pet', 'pet-pony', 'Pony', '#8a5a3b', 'cowboy flower');
+  add('pet', 'pet', 'pet-koala', 'Koala', '#b9c1cf', 'cozy sleep');
+  add('pet', 'pet', 'pet-duck', 'Duckling', '#ffd23f', 'rain fun');
+  add('pet', 'pet', 'pet-frog', 'Frog', '#52c46b', 'rain fairy');
+  add('pet', 'pet', 'pet-owl', 'Owl', '#8a5a3b', 'spooky space');
+  add('pet', 'pet', 'pet-pig', 'Piglet', '#ff9ecb', 'fun candy');
+  add('pet', 'pet', 'pet-monkey', 'Monkey', '#8a5a3b', 'fun sporty');
+  add('pet', 'pet', 'pet-lamb', 'Lamb', '#ffffff', 'flower cozy');
+  add('pet', 'pet', 'pet-tiger', 'Tiger cub', '#ff9138', 'cool hero', 15);
+  add('pet', 'pet', 'pet-hedgehog', 'Hedgehog', '#8a5a3b', 'cozy flower');
+  add('pet', 'pet', 'pet-seal', 'Baby seal', '#b9c1cf', 'ocean warm');
+  add('pet', 'pet', 'pet-axolotl', 'Axolotl', '#ff9ecb', 'ocean candy', 40);
+  add('jewel', 'ears', 'ears-studs', 'Star studs', '#ffd23f', 'sparkly space');
+  add('jewel', 'ears', 'ears-hoops', 'Hoops', '#ffd23f', 'disco cool');
+  add('jewel', 'ears', 'ears-pearl', 'Pearl earrings', '#ffffff', 'fancy royal ocean');
+  add('jewel', 'ears', 'ears-hearts', 'Heart drops', '#e8323f', 'party candy');
+  add('jewel', 'ears', 'ears-flower', 'Flower studs', '#ff5fa2', 'flower summer');
+  add('jewel', 'ears', 'ears-diamond', 'Diamond drops', '#bfeaff', 'royal sparkly fancy', 30);
+  add('jewel', 'ears', 'ears-cherry', 'Cherry earrings', '#e8323f', 'candy fun');
+  add('jewel', 'neck', 'neck-chain', 'Gold chain', '#ffd23f', 'disco rock cool');
+  add('jewel', 'neck', 'neck-choker', 'Ribbon choker', '#2b2b35', 'rock spooky dance');
+  add('jewel', 'neck', 'neck-beads', 'Bead necklace', '#2fc4c9', 'beach summer');
+  add('jewel', 'neck', 'neck-star', 'Star pendant', '#ffd23f', 'space hero');
+  add('jewel', 'neck', 'neck-diamond', 'Diamond necklace', '#bfeaff', 'royal sparkly fancy', 50);
+  add('jewel', 'neck', 'neck-shell', 'Shell necklace', '#ff9ecb', 'ocean beach pirate');
+  add('jewel', 'neck', 'neck-locket', 'Locket', '#ffd23f', 'fancy cowboy');
+  add('jewel', 'neck', 'neck-gems', 'Rainbow gems', '#8b5cf6', 'candy sparkly party', 25);
+  add('jewel', 'wrist', 'wrist-bangles', 'Bangles', '#ffd23f', 'disco party');
+  add('jewel', 'wrist', 'wrist-beads', 'Bead bracelets', '#ff5fa2', 'beach fun candy');
+  add('jewel', 'wrist', 'wrist-watch', 'Watch', '#3d8bfd', 'sporty cool');
+  add('jewel', 'wrist', 'wrist-pearls', 'Pearl bracelets', '#ffffff', 'fancy royal');
+  add('jewel', 'wrist', 'wrist-friend', 'Friendship bands', '#52c46b', 'fun sporty');
+  add('jewel', 'wrist', 'wrist-cuffs', 'Hero cuffs', '#b9c1cf', 'hero space');
+  add('jewel', 'wrist', 'wrist-flowers', 'Flower bracelets', '#ff9ecb', 'flower fairy');
 
   function theme(id, name, icon, tags, colors, hint) {
     return { id: id, name: name, icon: icon, tags: tags.split(' '), colors: colors, hint: hint };

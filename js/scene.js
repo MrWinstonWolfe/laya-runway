@@ -15,7 +15,8 @@
     opt('bubbles', 'Bubbles', '💧'), opt('snow', 'Snowfall', '❄️')];
   var TRACKS = [opt('pop', 'Pop', '🎤'), opt('disco', 'Disco', '🕺'), opt('royal', 'Royal', '🎻'),
     opt('rock', 'Rock', '🎸'), opt('chill', 'Chill', '😌'), opt('island', 'Island', '🌴'),
-    opt('spooky', 'Spooky', '👻'), opt('dreamy', 'Dreamy', '🌙'), opt('none', 'No music', '🔇')];
+    opt('spooky', 'Spooky', '👻'), opt('dreamy', 'Dreamy', '🌙'), opt('samba', 'Samba', '💃'), opt('lullaby', 'Lullaby', '🌛'),
+    opt('arcade', 'Arcade', '🎮'), opt('jazz', 'Jazz', '🎷'), opt('march', 'Marching', '🎺'), opt('fairytale', 'Fairytale', '🎀'), opt('none', 'No music', '🔇')];
 
   var BY_THEME = {
     birthday: ['candy', 'rainbow', 'confetti', 'pop'], mermaid: ['sea', 'ice', 'bubbles', 'dreamy'],
